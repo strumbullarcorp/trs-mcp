@@ -52,7 +52,7 @@ python3 -m venv ~/.trs/venv
 
 1. **Connect** with the key from your dashboard (it isn't shown as you type):
    ```bash
-   trs login --url https://trs.ntrip.bid
+   trs login --url https://trs-app.ntrip.bid
    ```
 2. **Index a project folder.** The first run sends every file; later runs send only what changed and remove what you
    deleted:
@@ -88,7 +88,7 @@ python3 -m venv ~/.trs/venv
   except to a TRS running on the same computer.
 
 The server keeps your files until you remove them, and each question for 24 hours. Details: the TRS privacy notice
-and [Terms of Use](https://trs.ntrip.bid/legal/terms).
+and [Terms of Use](https://trs-app.ntrip.bid/legal/terms).
 
 ## Commands and settings
 
