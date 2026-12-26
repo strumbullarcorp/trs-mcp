@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.strumbullarcorp/trs-mcp",
+  "title": "TRS (Token Reducer Software)",
+  "description": "Gives AI agents only the parts of your files that answer the question, with citations.",
+  "version": "0.4.0",
+  "repository": {
+    "url": "https://github.com/strumbullarcorp/trs-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "trs-mcp",
+      "version": "0.4.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

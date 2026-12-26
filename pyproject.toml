@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trs-mcp"
+version = "0.4.0"
+description = "TRS (Token Reducer Software) connector: give AI agents only the parts of your files that answer the question, over MCP"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "model-context-protocol", "claude", "cursor", "ai-agents", "context", "token-reduction", "rag"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Software Development",
+]
+dependencies = ["httpx>=0.27", "mcp>=1.2"]
+
+[project.optional-dependencies]
+mcp = []  # kept so older install lines with [mcp] still work; the MCP library is now always installed
+
+[project.scripts]
+trs = "trs_mcp.mcp_server:main"
+trs-mcp = "trs_mcp.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/strumbullarcorp/trs-mcp"
+Issues = "https://github.com/strumbullarcorp/trs-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trs_mcp", "trs_mcp.*"]
+namespaces = false
