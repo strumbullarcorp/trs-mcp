@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRS · Token Reducer Software</title>
+<meta name="description" content="TRS gives AI coding agents only the parts of your project that answer the question, each with its file and lines. Fewer tokens, lower cost, every source cited.">
+<meta property="og:title" content="TRS · Token Reducer Software">
+<meta property="og:description" content="Give your AI agent less to read: only the parts of your project that answer the question, each with its source.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f7f5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="TRS home"><span class="mark" aria-hidden="true"><i></i><i></i></span>TRS</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/strumbullarcorp/trs-mcp">GitHub</a>
+    </nav>
+    <a class="btn btn-small" href="mailto:enis8@duck.com?subject=TRS%20access">Request access</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-text">
+      <p class="eyebrow">Token Reducer Software · Private beta</p>
+      <h1>Give your AI agent <br>less to read.</h1>
+      <p class="lede">TRS hands coding agents only the parts of your project that answer the question, each labelled with its file and lines, instead of whole files. Fewer tokens, lower cost, and every answer still traceable to its source.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:enis8@duck.com?subject=TRS%20access">Request access</a>
+        <a class="link-arrow" href="https://github.com/strumbullarcorp/trs-mcp">The connector on GitHub</a>
+      </div>
+    </div>
+
+    <figure class="wrap shot">
+      <div class="panel" role="img" aria-label="An example TRS package: four cited parts from three files, 2,900 tokens">
+        <div class="panel-top">
+          <span class="pill">get_context</span>
+          <span class="q">Where is the invoice due date calculated?</span>
+        </div>
+        <div class="panel-body">
+          <p class="pkg">TRS package <span>ctx_7f3a</span> · 2,900 tokens · 4 parts from 3 files</p>
+          <ol class="parts">
+            <li><b>S1</b><code>src/Billing/InvoiceService.cs</code><em>lines 40–58</em></li>
+            <li><b>S2</b><code>src/Billing/PaymentTerms.cs</code><em>lines 12–27</em></li>
+            <li><b>S3</b><code>docs/billing.md</code><em>“Due dates”</em></li>
+            <li><b>S4</b><code>src/Billing/InvoiceService.cs</code><em>lines 102–110</em></li>
+          </ol>
+          <div class="compare" aria-hidden="true">
+            <div class="cmp"><div class="cmp-l"><span>Opening the three files</span><span>11,400 tokens</span></div><div class="track"><i class="fill-whole"></i></div></div>
+            <div class="cmp trs"><div class="cmp-l"><span>TRS package</span><span>2,900 tokens</span></div><div class="track"><i class="fill-trs"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>An example package. Each part keeps its source, so the agent can quote it or open the original. Measured savings over whole agent sessions are below.</figcaption>
+    </figure>
+  </section>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <h2>Three steps, then you forget it’s there.</h2>
+      <div class="steps">
+        <article>
+          <span class="n">1</span>
+          <h3>Connect</h3>
+          <p>Install the small open-source connector and sign in with a key from your dashboard.</p>
+        </article>
+        <article>
+          <span class="n">2</span>
+          <h3>Index</h3>
+          <p>Point it at a project folder. Only new and changed files are sent. Ignored files, build output and anything that looks like a secret stay on your computer.</p>
+        </article>
+        <article>
+          <span class="n">3</span>
+          <h3>Ask</h3>
+          <p>Your agent asks TRS and gets the parts that answer its question, each with its source. It can ask for more, or open the original to quote it exactly.</p>
+        </article>
+      </div>
+      <pre class="term" aria-label="Commands"><code><span class="c"># connect this computer, then index a project</span>
+trs login --url https://trs.ntrip.bid
+trs index ./my-project
+
+<span class="c"># then add trs to Claude Code, Claude Desktop or Cursor</span></code></pre>
+      <p class="works">Works with Claude Code, Claude Desktop, Cursor and any other MCP client.</p>
+    </div>
+  </section>
+
+  <section id="results" class="section dark">
+    <div class="wrap">
+      <h2>Measured on a real code base.</h2>
+      <p class="sub">An agent that searched and read files itself, against the same agent with TRS, on questions TRS was never tuned on.</p>
+      <div class="stats">
+        <div><span class="num">28–50%</span><span class="lbl">fewer tokens read</span></div>
+        <div><span class="num">11–32%</span><span class="lbl">lower cost per question</span></div>
+        <div><span class="num">46<small>/47</small></span><span class="lbl">answered correctly with TRS, against 44 without (Claude Haiku)</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Agent model</th><th>Setup</th><th>Correct</th><th>Tokens read</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Haiku</td><td>Reading files itself</td><td data-l="Correct">44 / 47</td><td data-l="Tokens read">baseline</td><td data-l="Cost">baseline</td></tr>
+            <tr><td></td><td>With TRS</td><td data-l="Correct">46 / 47</td><td data-l="Tokens read">28% fewer</td><td data-l="Cost">11% lower</td></tr>
+            <tr><td></td><td>With TRS and its own file tools</td><td data-l="Correct">46 / 47</td><td data-l="Tokens read">30% fewer</td><td data-l="Cost">21% lower</td></tr>
+            <tr><td>Claude Sonnet</td><td>Reading files itself</td><td data-l="Correct">19 / 20</td><td data-l="Tokens read">baseline</td><td data-l="Cost">baseline</td></tr>
+            <tr><td></td><td>With TRS and its own file tools</td><td data-l="Correct">18 / 20</td><td data-l="Tokens read">50% fewer</td><td data-l="Cost">32% lower</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">One ASP.NET Core code base. In the Haiku run every setup recognised the 4 questions the code can’t answer. One code base is not every code base: your dashboard shows your own numbers.</p>
+    </div>
+  </section>
+
+  <section id="privacy" class="section">
+    <div class="wrap">
+      <h2>Your code stays yours.</h2>
+      <div class="facts">
+        <div><h3>Only what you choose</h3><p>The connector sends the folders you index and the questions your agent asks. Nothing else.</p></div>
+        <div><h3>Secrets stay home</h3><p><code>.env</code> files, keys, certificates and connection strings with passwords are left out before anything is sent.</p></div>
+        <div><h3>Questions are short-lived</h3><p>Each question is deleted after 24 hours. Dashboards show counts and times, never your code or your questions.</p></div>
+        <div><h3>No training, no third parties</h3><p>Your code isn’t used to train AI models and isn’t sent to any AI provider. TRS’s models run on its own servers.</p></div>
+        <div><h3>Yours to remove</h3><p>Remove a folder from the server at any time, from your dashboard.</p></div>
+        <div><h3>Open connector</h3><p>The program on your computer is <a href="https://github.com/strumbullarcorp/trs-mcp">open source</a> under the MIT licence, so you can read exactly what it sends.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="wrap">
+      <h2>TRS is in private beta.</h2>
+      <p class="sub">We’re inviting a small number of developers and teams. Tell us about your project and the agent you use.</p>
+      <a class="btn" href="mailto:enis8@duck.com?subject=TRS%20access">Request access</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 TRS · Token Reducer Software</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/strumbullarcorp/trs-mcp">GitHub</a>
+      <a href="mailto:enis8@duck.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

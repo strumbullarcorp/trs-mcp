@@ -29,6 +29,13 @@ After the PyPI release is live:
    It checks that the README on PyPI contains `mcp-name: io.github.strumbullarcorp/trs-mcp` (it does, as a hidden comment).
 The registry is in preview: its data can still change or be reset.
 
+## 4. The homepage on Cloudflare (free)
+`site/` is the TRS homepage and `wrangler.jsonc` tells Cloudflare to publish it as a static site.
+1. Cloudflare dashboard -> Workers & Pages -> Create -> import this GitHub repository.
+2. Name the project `trs` (the same as `"name"` in `wrangler.jsonc`). Keep the deploy command `npx wrangler deploy`.
+3. Every push to `main` publishes the site again, at `https://trs.<your-account>.workers.dev`. To use your own address,
+   add a custom domain in the project's settings (the domain's DNS must be on Cloudflare).
+
 ## Later releases
 Raise `version` in `pyproject.toml`, `trs_mcp/__init__.py` and both places in `server.json` (in the private
 repository, then export again), publish a GitHub release, then `mcp-publisher publish` again.

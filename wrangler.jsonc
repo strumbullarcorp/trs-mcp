@@ -1,0 +1,10 @@
+// The TRS homepage on Cloudflare: a static site, no server code. `npx wrangler deploy` uploads ./site.
+// The Worker's name in the Cloudflare dashboard should match "name" below.
+{
+  "name": "trs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
