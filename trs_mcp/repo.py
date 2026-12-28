@@ -42,6 +42,10 @@ PLACEHOLDER_CAPS_RE = re.compile(r"[A-Z0-9_]*(?:PASSWORD|PASS|PWD|SECRET|CHANGE)
 # Generated or vendored content that answers no question about the code, left out unless asked for.
 DEFAULT_IGNORE = ["graphify-out", "*/wwwroot/lib/*", "wwwroot/lib/*", "*.min.js", "*.min.css", "*.map", "package-lock.json",
                   "yarn.lock", "pnpm-lock.yaml", "packages.lock.json", "*.lock"]
+# A file over 20 KB with a line longer than this was made by a tool (minified script or style without ".min" in its name,
+# an exported data or icon-font project, a base64 blob): it answers no question about the code and can cost more than the
+# rest of the project to index (one 763 KB single-line JSON file in Healthchecks: 10,732 segments, D-057).
+GENERATED_LINE = 5_000
 JS_IMPORT_RE = re.compile(r"""(?:import\s+(?:[\w*{}\s,]+\s+from\s+)?|require\()\s*['"]([^'"]+)['"]""")
 CS_USING_RE = re.compile(r"^\s*using\s+([A-Za-z_][\w.]*)\s*;", re.MULTILINE)
 
@@ -116,11 +120,16 @@ def git_commit(root: Path) -> str | None:
         return None
 
 
+def looks_generated(data: bytes) -> bool:
+    return len(data) > 20_000 and any(len(line) > GENERATED_LINE for line in data.splitlines())
+
+
 def scan(root: str | Path, name: str | None = None, max_file_bytes: int = 1_000_000, exclude: list[str] | None = None) -> RepoScan:
     """Every text file under ``root`` that TRS should hold, in path order.
 
     Left out: ``.gitignore``, ``.trsignore`` and ``.nexusignore`` patterns (same syntax), ``exclude`` patterns (e.g. ``"App/wwwroot/data/*"``),
-    generated or vendored content (``DEFAULT_IGNORE``), build folders, binaries, large files and likely secrets.
+    generated or vendored content (``DEFAULT_IGNORE``, and files with lines longer than ``GENERATED_LINE``), build folders,
+    binaries, large files and likely secrets.
     """
     root = Path(root).resolve()
     if not root.is_dir():
@@ -139,7 +148,7 @@ def scan(root: str | Path, name: str | None = None, max_file_bytes: int = 1_000_
         except OSError:
             out.skipped.append(rel)
             continue
-        if len(data) > max_file_bytes or is_binary(data) or not data.strip():
+        if len(data) > max_file_bytes or is_binary(data) or not data.strip() or looks_generated(data):
             out.skipped.append(rel)
         elif looks_secret(rel, data):
             out.secrets.append(rel)

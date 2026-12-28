@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import threading
+import time
 from pathlib import Path
 from typing import Any
 
 import httpx
 
 __all__ = ["TRSAPIError", "TRSClient", "index_folder"]
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 
 class TRSAPIError(Exception):
@@ -155,14 +157,32 @@ class TRSClient:
         return self._req("GET", "/v1/metrics")
 
 
+
+
+def _send(client: TRSClient, source_id: str, loc: str, data: bytes, metadata: dict, tries: int = 4) -> None:
+    for attempt in range(tries):
+        try:
+            client.ingest_bytes(source_id, loc, data, metadata=metadata)
+            return
+        except TRSAPIError as exc:
+            # too many requests at once, or a proxy's 502/503/504 while the server is busy: wait and send it again
+            if attempt == tries - 1 or not (exc.code == "rate_limited" or exc.status in (502, 503, 504)):
+                raise
+            time.sleep(1.5 * 2 ** attempt)
+
+
 def index_folder(client: TRSClient, workspace_id: str, root: str | Path, name: str | None = None, prune: bool = True,
-                 max_file_bytes: int = 1_000_000, progress=None, exclude: list[str] | None = None) -> dict:
+                 max_file_bytes: int = 1_000_000, progress=None, exclude: list[str] | None = None, workers: int = 4) -> dict:
     """Keep a folder on this machine in TRS, over the HTTP API.
 
     New and changed files are sent, unchanged ones are not (compared by content hash), files that are gone are deleted
     (``prune``), and a structure manifest is refreshed. Files that look like they hold secrets are never sent
-    (``trs_mcp.repo``); ``exclude`` adds patterns to leave out. ``progress(done, total, path)`` is called after each file.
+    (``trs_mcp.repo``); ``exclude`` adds patterns to leave out. ``workers`` files are sent at a time: the server reads
+    them side by side, which makes a first index of a large project several times faster on a server with several cores
+    (1 sends them one after another). ``progress(done, total, path)`` is called after each file.
     """
+    from concurrent.futures import ThreadPoolExecutor
+
     from trs_mcp.repo import scan, structure_manifest
 
     sc = scan(root, name, max_file_bytes, exclude)
@@ -170,20 +190,32 @@ def index_folder(client: TRSClient, workspace_id: str, root: str | Path, name: s
     known = {d["location"]: d for d in client.list_documents(src["id"], prefix=f"repo://{sc.name}/")}
     summary = {"folder": str(sc.root), "name": sc.name, "source_id": src["id"], "commit": sc.commit, "files": len(sc.files), "sent": 0,
                "unchanged": 0, "deleted": 0, "skipped": sc.skipped, "secrets_skipped": sc.secrets, "errors": []}
-    seen = set()
-    for i, f in enumerate(sc.files, 1):
+    seen = {sc.location(f.rel) for f in sc.files}
+    lock, done = threading.Lock(), [0]
+
+    def one(f) -> None:
         loc = sc.location(f.rel)
-        seen.add(loc)
         if known.get(loc, {}).get("content_hash") == f.sha256:
-            summary["unchanged"] += 1
+            outcome = "unchanged"
         else:
             try:
-                client.ingest_bytes(src["id"], loc, f.data, metadata={"repository": sc.name, "path": f.rel, "commit": sc.commit})
-                summary["sent"] += 1
+                _send(client, src["id"], loc, f.data, {"repository": sc.name, "path": f.rel, "commit": sc.commit})
+                outcome = "sent"
             except TRSAPIError as exc:
-                summary["errors"].append({"path": f.rel, "error": exc.code})
-        if progress:
-            progress(i, len(sc.files), f.rel)
+                outcome = {"path": f.rel, "error": exc.code}
+        with lock:
+            if isinstance(outcome, dict):
+                summary["errors"].append(outcome)
+            else:
+                summary[outcome] += 1
+            done[0] += 1
+            if progress:
+                progress(done[0], len(sc.files), f.rel)
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for fut in [pool.submit(one, f) for f in sc.files]:
+            fut.result()
+    summary["errors"].sort(key=lambda e: e["path"])
     manifest, _ = structure_manifest(sc)
     seen.add(sc.manifest_location)
     if known.get(sc.manifest_location, {}).get("content_hash") != hashlib.sha256(manifest.encode()).hexdigest():

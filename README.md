@@ -95,7 +95,7 @@ and [Terms of Use](https://trs-app.ntrip.bid/legal/terms).
 | Command | |
 |---|---|
 | `trs login [--url URL]` | Connect this computer with a connector key |
-| `trs index PATH [--name NAME] [--exclude PATTERN]` | Index or refresh a folder; excludes are remembered |
+| `trs index PATH [--name NAME] [--exclude PATTERN] [--workers N]` | Index or refresh a folder; excludes are remembered. Sends 4 files at a time (`--workers 1`: one after another) and shows the time left |
 | `trs check` | Check the connection, the key and the workspace |
 | `trs serve` | Run the MCP server over stdio (what your agent starts; `trs` with no command does the same) |
 

@@ -405,14 +405,19 @@ def _cmd_index(args, settings) -> int:
     def progress(done, total, rel):
         if time.time() - last[0] > 1 or done == total:
             last[0] = time.time()
-            print(f"\r{done}/{total} {rel[:70]:<70}", end="", file=sys.stderr, flush=True)
+            left = ""
+            if 10 <= done < total:  # after a few files, the pace so far gives a fair estimate
+                secs = (time.time() - t) / done * (total - done)
+                left = f" about {secs / 60:.0f} min left" if secs >= 90 else f" about {secs:.0f} s left"
+            print(f"\r{done}/{total}{left} {rel[:60]:<60}", end="", file=sys.stderr, flush=True)
 
     t = time.time()
     root = Path(args.path).resolve()
     excl = resolve_excludes(settings["workspace_id"], root, args.name, args.exclude)
     if excl:
         print(f"Leaving out: {', '.join(excl)}", file=sys.stderr)
-    summary = index_folder(client, settings["workspace_id"], root, args.name, prune=not args.keep_deleted, progress=progress, exclude=excl)
+    summary = index_folder(client, settings["workspace_id"], root, args.name, prune=not args.keep_deleted, progress=progress, exclude=excl,
+                           workers=args.workers)
     save_folder(settings["workspace_id"], summary["name"], str(root), excl)
     print(file=sys.stderr)
     print(f"{summary['name']}: {summary['files']} files, {summary['sent']} sent, {summary['unchanged']} unchanged, {summary['deleted']} removed, "
@@ -494,6 +499,7 @@ def main(argv: list[str] | None = None) -> int:
     ix.add_argument("path")
     ix.add_argument("--name", help="name inside TRS (default: the folder's name)")
     ix.add_argument("--keep-deleted", action="store_true", help="keep files in TRS that are gone from the folder")
+    ix.add_argument("--workers", type=int, default=4, help="files sent at a time (default 4; 1 sends them one after another)")
     ix.add_argument("--exclude", action="append", metavar="PATTERN",
                     help='leave out matching paths, e.g. "App/wwwroot/data/*" (repeatable; remembered for this folder)')
     sub.add_parser("check", help="check the connection, key and workspace")
