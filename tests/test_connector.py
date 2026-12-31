@@ -138,3 +138,35 @@ def test_scan_leaves_out_files_a_tool_generated(tmp_path):
     files = {f.rel for f in sc.files}
     assert "stuff/icons_project.json" in sc.skipped and "stuff/icons_project.json" not in files
     assert {"data/settings.json", "src/consts.py"} <= files
+
+
+def test_index_folder_stops_sending_at_the_file_limit(tmp_path):
+    """TRS on this computer refuses new files past its licence's limit (D-059): the connector stops and says why."""
+    import json
+
+    import httpx
+
+    from trs_mcp import TRSClient, index_folder
+
+    for i in range(10):
+        write(tmp_path, f"src/F{i:02d}.py", f"X_{i} = {i}\n")
+    sent = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path == "/v1/sources" and request.method == "GET":
+            return httpx.Response(200, json={"sources": []})
+        if path == "/v1/sources":
+            return httpx.Response(201, json={"id": "src_1", "name": "folder:proj"})
+        if path.endswith("/documents"):
+            return httpx.Response(200, json={"documents": []})
+        if len(sent) >= 4:
+            return httpx.Response(402, json={"error": {"code": "licence_needed", "message": "TRS free covers 4 files"}})
+        sent.append(json.loads(request.content)["location"])
+        return httpx.Response(201, json={"status": "created"})
+
+    summary = index_folder(TRSClient("http://127.0.0.1:8742", "key", transport=httpx.MockTransport(handler)), "ws", tmp_path, "proj",
+                           workers=1)
+    assert summary["sent"] == 4 and summary["not_sent"] == 6 and summary["errors"] == []
+    assert summary["limit"] == "TRS free covers 4 files" and summary["deleted"] == 0
+    assert len(sent) == 4  # after the first refusal nothing more was sent

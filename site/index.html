@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRS · Token Reducer Software</title>
-<meta name="description" content="TRS gives AI coding agents only the parts of your project that answer the question, each with its file and lines. Fewer tokens, lower cost, every source cited.">
+<meta name="description" content="TRS gives AI coding agents only the parts of your project that answer the question, each with its file and lines. Fewer tokens, lower cost, every source cited. Runs on your own computer, so your code never leaves it.">
 <meta property="og:title" content="TRS · Token Reducer Software">
 <meta property="og:description" content="Give your AI agent less to read: only the parts of your project that answer the question, each with its source.">
 <meta property="og:type" content="website">
@@ -19,6 +19,7 @@
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="TRS home"><span class="mark" aria-hidden="true"><i></i><i></i></span>TRS</a>
     <nav aria-label="Main">
+      <a href="#ways">Where it runs</a>
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#privacy">Privacy</a>
@@ -33,7 +34,7 @@
     <div class="wrap hero-text">
       <p class="eyebrow">Token Reducer Software · Private beta</p>
       <h1>Give your AI agent <br>less to read.</h1>
-      <p class="lede">TRS hands coding agents only the parts of your project that answer the question, each labelled with its file and lines, instead of whole files. Fewer tokens, lower cost, and every answer still traceable to its source.</p>
+      <p class="lede">TRS hands coding agents only the parts of your project that answer the question, each labelled with its file and lines, instead of whole files. Fewer tokens, lower cost, and every answer still traceable to its source. It runs on your own computer, so your code never leaves it.</p>
       <div class="cta">
         <a class="btn" href="https://trs-app.ntrip.bid/app/request">Request access</a>
         <a class="link-arrow" href="https://github.com/strumbullarcorp/trs-mcp">The connector on GitHub</a>
@@ -64,6 +65,38 @@
     </figure>
   </section>
 
+  <section id="ways" class="section">
+    <div class="wrap">
+      <h2>Your computer, or ours.</h2>
+      <p class="sub">The same TRS either way. Choose where your code is kept.</p>
+      <div class="ways">
+        <article class="way way-local">
+          <p class="tag">Your code never leaves your computer</p>
+          <h3>On your computer</h3>
+          <ul>
+            <li>TRS runs as a program on your computer and answers only that computer.</li>
+            <li>Without a licence it doesn’t use the internet at all. The language model comes with it.</li>
+            <li>Free for projects up to 500 files. A licence covers bigger projects and more computers. It is checked about once a day, and TRS keeps working for 30 days offline.</li>
+          </ul>
+          <pre class="term term-small" aria-label="Commands"><code>trs-engine start
+trs index ./my-project</code></pre>
+        </article>
+        <article class="way">
+          <p class="tag">Nothing to run but the connector</p>
+          <h3>Hosted by TRS</h3>
+          <ul>
+            <li>TRS’s server keeps the index and answers your agent.</li>
+            <li>Only the folders you index and the questions your agent asks are sent. Each question is deleted after 24 hours.</li>
+            <li>Your dashboard shows how much TRS saved, and removes a folder whenever you want.</li>
+          </ul>
+          <pre class="term term-small" aria-label="Commands"><code>trs login --url https://trs-app.ntrip.bid
+trs index ./my-project</code></pre>
+        </article>
+      </div>
+      <p class="fine light">Both are in private beta. Say which you’d like when you <a href="https://trs-app.ntrip.bid/app/request">request access</a>.</p>
+    </div>
+  </section>
+
   <section id="how" class="section">
     <div class="wrap">
       <h2>Three steps, then you forget it’s there.</h2>
@@ -71,12 +104,12 @@
         <article>
           <span class="n">1</span>
           <h3>Connect</h3>
-          <p>Install the small open-source connector and sign in with a key from your dashboard.</p>
+          <p>Start TRS on your computer, or sign in to hosted TRS. Either way your agent talks to the small open-source connector.</p>
         </article>
         <article>
           <span class="n">2</span>
           <h3>Index</h3>
-          <p>Point it at a project folder. Only new and changed files are sent. Ignored files, build output and anything that looks like a secret stay on your computer.</p>
+          <p>Point it at a project folder. Only new and changed files are indexed. Ignored files, build output and anything that looks like a secret are left out.</p>
         </article>
         <article>
           <span class="n">3</span>
@@ -84,11 +117,6 @@
           <p>Your agent asks TRS and gets the parts that answer its question, each with its source. It can ask for more, or open the original to quote it exactly.</p>
         </article>
       </div>
-      <pre class="term" aria-label="Commands"><code><span class="c"># connect this computer, then index a project</span>
-trs login --url https://trs-app.ntrip.bid
-trs index ./my-project
-
-<span class="c"># then add trs to Claude Code, Claude Desktop or Cursor</span></code></pre>
       <p class="works">Works with Claude Code, Claude Desktop, Cursor and any other MCP client.</p>
     </div>
   </section>
@@ -122,12 +150,12 @@ trs index ./my-project
     <div class="wrap">
       <h2>Your code stays yours.</h2>
       <div class="facts">
-        <div><h3>Only what you choose</h3><p>The connector sends the folders you index and the questions your agent asks. Nothing else.</p></div>
-        <div><h3>Secrets stay home</h3><p><code>.env</code> files, keys, certificates and connection strings with passwords are left out before anything is sent.</p></div>
-        <div><h3>Questions are short-lived</h3><p>Each question is deleted after 24 hours. Dashboards show counts and times, never your code or your questions.</p></div>
-        <div><h3>No training, no third parties</h3><p>Your code isn’t used to train AI models and isn’t sent to any AI provider. TRS’s models run on its own servers.</p></div>
-        <div><h3>Yours to remove</h3><p>Remove a folder from the server at any time, from your dashboard.</p></div>
-        <div><h3>Open connector</h3><p>The program on your computer is <a href="https://github.com/strumbullarcorp/trs-mcp">open source</a> under the MIT licence, so you can read exactly what it sends.</p></div>
+        <div><h3>Nothing leaves your computer</h3><p>With TRS on your computer, your code, file names and questions stay there. The licence check sends only the licence key, a code for the computer, its operating system and TRS’s version.</p></div>
+        <div><h3>Hosted: only what you choose</h3><p>The connector sends the folders you index and the questions your agent asks. Each question is deleted after 24 hours. Dashboards show counts and times, never your code or your questions.</p></div>
+        <div><h3>Secrets stay home</h3><p><code>.env</code> files, keys, certificates and connection strings with passwords are left out before anything is indexed.</p></div>
+        <div><h3>No training, no third parties</h3><p>Your code isn’t used to train AI models and isn’t sent to any AI provider. TRS’s language model runs on your computer, or on TRS’s own server.</p></div>
+        <div><h3>Yours to remove</h3><p>Remove a folder at any time, with <code>trs-engine remove</code> or from your dashboard.</p></div>
+        <div><h3>Open connector</h3><p>The connector your agent talks to is <a href="https://github.com/strumbullarcorp/trs-mcp">open source</a> under the MIT licence, so you can read exactly what it sends.</p></div>
       </div>
     </div>
   </section>

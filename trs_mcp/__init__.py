@@ -12,7 +12,7 @@ from typing import Any
 import httpx
 
 __all__ = ["TRSAPIError", "TRSClient", "index_folder"]
-__version__ = "0.4.1"
+__version__ = "0.4.2"
 
 
 class TRSAPIError(Exception):
@@ -189,7 +189,8 @@ def index_folder(client: TRSClient, workspace_id: str, root: str | Path, name: s
     src = client.find_or_create_source(workspace_id, f"folder:{sc.name}", kind="repository", metadata={"root_name": sc.name})
     known = {d["location"]: d for d in client.list_documents(src["id"], prefix=f"repo://{sc.name}/")}
     summary = {"folder": str(sc.root), "name": sc.name, "source_id": src["id"], "commit": sc.commit, "files": len(sc.files), "sent": 0,
-               "unchanged": 0, "deleted": 0, "skipped": sc.skipped, "secrets_skipped": sc.secrets, "errors": []}
+               "unchanged": 0, "deleted": 0, "skipped": sc.skipped, "secrets_skipped": sc.secrets, "errors": [], "not_sent": 0,
+               "limit": None}
     seen = {sc.location(f.rel) for f in sc.files}
     lock, done = threading.Lock(), [0]
 
@@ -197,12 +198,18 @@ def index_folder(client: TRSClient, workspace_id: str, root: str | Path, name: s
         loc = sc.location(f.rel)
         if known.get(loc, {}).get("content_hash") == f.sha256:
             outcome = "unchanged"
+        elif summary["limit"]:  # the server's file limit is reached: the rest isn't sent (see "limit")
+            outcome = "not_sent"
         else:
             try:
                 _send(client, src["id"], loc, f.data, {"repository": sc.name, "path": f.rel, "commit": sc.commit})
                 outcome = "sent"
             except TRSAPIError as exc:
-                outcome = {"path": f.rel, "error": exc.code}
+                if exc.code == "licence_needed":
+                    summary["limit"] = exc.message
+                    outcome = "not_sent"
+                else:
+                    outcome = {"path": f.rel, "error": exc.code}
         with lock:
             if isinstance(outcome, dict):
                 summary["errors"].append(outcome)
@@ -218,9 +225,14 @@ def index_folder(client: TRSClient, workspace_id: str, root: str | Path, name: s
     summary["errors"].sort(key=lambda e: e["path"])
     manifest, _ = structure_manifest(sc)
     seen.add(sc.manifest_location)
-    if known.get(sc.manifest_location, {}).get("content_hash") != hashlib.sha256(manifest.encode()).hexdigest():
-        client.ingest_bytes(src["id"], sc.manifest_location, manifest.encode(), source_type="markdown", title=f"{sc.name} structure",
-                            metadata={"repository": sc.name, "generated": "structure-manifest", "commit": sc.commit})
+    if known.get(sc.manifest_location, {}).get("content_hash") != hashlib.sha256(manifest.encode()).hexdigest() and not summary["limit"]:
+        try:
+            client.ingest_bytes(src["id"], sc.manifest_location, manifest.encode(), source_type="markdown", title=f"{sc.name} structure",
+                                metadata={"repository": sc.name, "generated": "structure-manifest", "commit": sc.commit})
+        except TRSAPIError as exc:
+            if exc.code != "licence_needed":
+                raise
+            summary["limit"] = exc.message
     if prune:
         for loc, doc in known.items():
             if loc not in seen:

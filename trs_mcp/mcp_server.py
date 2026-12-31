@@ -232,7 +232,8 @@ class Indexer:
                              f"{x['deleted']} removed, {len(x['skipped'])} skipped (large, binary or empty), "
                              f"{len(x['secrets_skipped'])} left out as possible secrets"
                              + (f" ({', '.join(x['secrets_skipped'][:5])}{'…' if len(x['secrets_skipped']) > 5 else ''})" if x["secrets_skipped"] else "")
-                             + (f", {len(x['errors'])} errors" if x["errors"] else "") + ".")
+                             + (f", {len(x['errors'])} errors" if x["errors"] else "") + "."
+                             + (f" {x.get('not_sent')} files not sent: {x['limit']}." if x.get("limit") else ""))
         folders = load_folders(self.settings["workspace_id"])
         lines.append("Indexed folders: " + (", ".join(f"{n} = {p}" for n, p in folders.items()) if folders else "none yet."))
         return "\n".join(lines)
@@ -427,7 +428,9 @@ def _cmd_index(args, settings) -> int:
         print(f"  left out: {rel}")
     for e in summary["errors"][:20]:
         print(f"  error: {e['path']}: {e['error']}")
-    return 1 if summary["errors"] else 0
+    if summary.get("limit"):
+        print(f"  {summary['not_sent']} files not sent: {summary['limit']}")
+    return 1 if summary["errors"] or summary.get("limit") else 0
 
 
 def _cmd_check(settings) -> int:

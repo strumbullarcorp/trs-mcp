@@ -6,7 +6,7 @@
    ```
    git init -b main
    git add .
-   git commit -m "TRS connector 0.4.1"
+   git commit -m "TRS connector 0.4.2"
    git remote add origin https://github.com/strumbullarcorp/trs-mcp.git
    git push -u origin main
    ```
@@ -18,7 +18,7 @@
 2. PyPI -> Your account -> Publishing -> add a **pending publisher**: project `trs-mcp`, owner `strumbullarcorp`,
    repository `trs-mcp`, workflow `publish.yml`, environment `pypi`.
 3. On GitHub: Settings -> Environments -> New environment -> `pypi`.
-4. On GitHub: Releases -> Draft a new release -> tag `v0.4.1` -> Publish. The "publish to PyPI" workflow uploads it.
+4. On GitHub: Releases -> Draft a new release -> tag `v0.4.2` -> Publish. The "publish to PyPI" workflow uploads it.
    If PyPI refuses because the name `trs-mcp` is taken, choose another name in `pyproject.toml`, `server.json` and
    the README's install lines, and release again.
 

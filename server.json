@@ -3,7 +3,7 @@
   "name": "io.github.strumbullarcorp/trs-mcp",
   "title": "TRS (Token Reducer Software)",
   "description": "Gives AI agents only the parts of your files that answer the question, with citations.",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "repository": {
     "url": "https://github.com/strumbullarcorp/trs-mcp",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "trs-mcp",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "transport": {
         "type": "stdio"
       }
