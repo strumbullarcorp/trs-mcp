@@ -3,14 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRS · Token Reducer Software</title>
-<meta name="description" content="TRS gives AI coding agents only the parts of your project that answer the question, each with its file and lines. Fewer tokens, lower cost, every source cited. Runs on your own computer, so your code never leaves it.">
-<meta property="og:title" content="TRS · Token Reducer Software">
-<meta property="og:description" content="Give your AI agent less to read: only the parts of your project that answer the question, each with its source.">
+<title>TRS: cut token use in Claude Code, Cursor and AI agents</title>
+<meta name="description" content="TRS gives AI coding agents only the code that answers the question, with file and line citations: 28–50% fewer tokens read in tests. Runs on your own computer.">
+<link rel="canonical" href="https://trs.ntrip.bid/">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="TRS · Token Reducer Software">
+<meta property="og:title" content="TRS: give your AI coding agent less to read">
+<meta property="og:description" content="Only the parts of your project that answer the question, each with its file and lines. 28–50% fewer tokens in tests. Runs on your own computer.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://trs.ntrip.bid/">
+<meta property="og:image" content="https://trs.ntrip.bid/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TRS: give your AI agent less to read. 28–50% fewer tokens, every source cited.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f5">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TRS",
+  "alternateName": "Token Reducer Software",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "url": "https://trs.ntrip.bid/",
+  "description": "A context engine for AI coding agents: it returns only the parts of a project that answer the agent's question, each with its file and lines, so the agent reads fewer tokens.",
+  "sameAs": [
+   "https://github.com/strumbullarcorp/trs-mcp",
+   "https://pypi.org/project/trs-mcp/"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "How does TRS reduce the tokens an AI coding agent uses?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Instead of opening whole files, your agent asks TRS, which returns only the parts of your project that answer the question, each with its file and lines. On a real ASP.NET Core code base, agents with TRS read 28–50% fewer tokens, on questions TRS was never tuned on."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does my code leave my computer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Not with TRS on your computer: it runs there and answers only that computer, and without a licence it doesn’t use the internet at all. With hosted TRS, the connector sends the folders you index and the questions your agent asks, and each question is deleted after 24 hours."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Which AI tools does TRS work with?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Claude Code, Claude Desktop, Cursor and any other MCP client, through the open-source TRS connector."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Do answers get worse with fewer tokens?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Not in our tests. With TRS, Claude Haiku answered 46 of 47 held-out questions correctly, against 44 when it read files itself. Claude Sonnet answered 18 of 20, against 19, while reading half the tokens. Your dashboard shows your own numbers."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What does TRS cost?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "TRS is free during the private beta. TRS on your computer is free for projects up to 500 files; larger projects and teams will need a licence."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What files does TRS index?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Source code in Python, JavaScript, TypeScript, Java, C#, Razor, Go, Rust, Ruby, PHP, C, C++, Kotlin, Swift, Scala, SQL and shell, plus Markdown, text, JSON, YAML, XML and HTML. It leaves out files your project ignores, build output, generated files and anything that looks like a secret, such as .env files, keys and passwords in connection strings."
+    }
+   }
+  ]
+ }
+]
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +104,7 @@
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/strumbullarcorp/trs-mcp">GitHub</a>
     </nav>
     <a class="btn btn-small" href="https://trs-app.ntrip.bid/app/request">Request access</a>
@@ -156,6 +238,38 @@ trs index ./my-project</code></pre>
         <div><h3>No training, no third parties</h3><p>Your code isn’t used to train AI models and isn’t sent to any AI provider. TRS’s language model runs on your computer, or on TRS’s own server.</p></div>
         <div><h3>Yours to remove</h3><p>Remove a folder at any time, with <code>trs-engine remove</code> or from your dashboard.</p></div>
         <div><h3>Open connector</h3><p>The connector your agent talks to is <a href="https://github.com/strumbullarcorp/trs-mcp">open source</a> under the MIT licence, so you can read exactly what it sends.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section faq">
+    <div class="wrap">
+      <h2>Questions.</h2>
+      <div class="qa">
+        <details>
+          <summary>How does TRS reduce the tokens an AI coding agent uses?</summary>
+          <p>Instead of opening whole files, your agent asks TRS, which returns only the parts of your project that answer the question, each with its file and lines. On a real ASP.NET Core code base, agents with TRS read 28–50% fewer tokens, on questions TRS was never tuned on.</p>
+        </details>
+        <details>
+          <summary>Does my code leave my computer?</summary>
+          <p>Not with TRS on your computer: it runs there and answers only that computer, and without a licence it doesn’t use the internet at all. With hosted TRS, the connector sends the folders you index and the questions your agent asks, and each question is deleted after 24 hours.</p>
+        </details>
+        <details>
+          <summary>Which AI tools does TRS work with?</summary>
+          <p>Claude Code, Claude Desktop, Cursor and any other MCP client, through the open-source TRS connector.</p>
+        </details>
+        <details>
+          <summary>Do answers get worse with fewer tokens?</summary>
+          <p>Not in our tests. With TRS, Claude Haiku answered 46 of 47 held-out questions correctly, against 44 when it read files itself. Claude Sonnet answered 18 of 20, against 19, while reading half the tokens. Your dashboard shows your own numbers.</p>
+        </details>
+        <details>
+          <summary>What does TRS cost?</summary>
+          <p>TRS is free during the private beta. TRS on your computer is free for projects up to 500 files; larger projects and teams will need a licence.</p>
+        </details>
+        <details>
+          <summary>What files does TRS index?</summary>
+          <p>Source code in Python, JavaScript, TypeScript, Java, C#, Razor, Go, Rust, Ruby, PHP, C, C++, Kotlin, Swift, Scala, SQL and shell, plus Markdown, text, JSON, YAML, XML and HTML. It leaves out files your project ignores, build output, generated files and anything that looks like a secret, such as .env files, keys and passwords in connection strings.</p>
+        </details>
       </div>
     </div>
   </section>

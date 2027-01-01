@@ -152,6 +152,16 @@ td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--ink-line); white-
 .facts p { color: var(--muted); font-size: 16px; }
 .facts a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
+/* questions */
+.qa { margin-top: 56px; max-width: 860px; border-top: 1px solid var(--line); }
+.qa details { border-bottom: 1px solid var(--line); }
+.qa summary { list-style: none; cursor: pointer; padding: 24px 40px 24px 0; font-size: 19px; font-weight: 600; position: relative; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-weight: 400; font-size: 24px; color: var(--muted); transition: transform .2s; }
+.qa details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.qa summary:hover { color: var(--accent); }
+.qa details p { margin: -8px 0 24px; max-width: 720px; color: var(--muted); font-size: 17px; }
+
 /* closing */
 .closing { border-top: 1px solid var(--line); text-align: center; }
 .closing h2, .closing .sub { margin-left: auto; margin-right: auto; }
